@@ -18,7 +18,47 @@
   
   <!-- Load up MathJax script if needed ... specify in /_data/options.yml file-->
   
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@2/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+    <script>
+    window.MathJax = {
+      startup: {
+        pageReady: function () {
+          document.querySelectorAll('script[type^="math/tex"]').forEach(function (el) {
+            var display = el.type.indexOf('mode=display') >= 0;
+            var node = document.createElement(display ? 'div' : 'span');
+            node.textContent = display ? '\\[' + el.textContent + '\\]' : '\\(' + el.textContent + '\\)';
+            el.parentNode.replaceChild(node, el);
+          });
+          return MathJax.startup.defaultPageReady();
+        }
+      },
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true,
+        macros: {
+          e: "\\epsilon",
+          xti: "x^{(i)}",
+          yti: "y^{(i)}",
+          bfy: "{\\bf y}",
+          bfx: "{\\bf x}",
+          bfg: "{\\bf g}",
+          bfbeta: "{\\bf \\beta}",
+          tp: "\\tilde p",
+          pt: "p_\\theta",
+          Exp: "{\\mathbb{E}}",
+          Ind: "{\\mathbb{I}}",
+          KL: "{\\mathbb{KL}}",
+          Dc: "{\\mathcal{D}}",
+          Tc: "{\\mathcal{T}}",
+          Xc: "{\\mathcal{X}}",
+          note: ["\\textcolor{blue}{[NOTE: #1]}", 1]
+        },
+        packages: {'[+]': ['color']}
+      },
+      loader: {load: ['[tex]/color']}
+    };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   
 
   <script>
@@ -49,32 +89,6 @@
     <article class="group">
       <h1>Variational autoencoders</h1>
 <p class="subtitle"></p>
-
-
-<script type="text/x-mathjax-config">
-  MathJax.Hub.Config({
-    TeX: {
-      Macros: {
-        e: "\\epsilon",
-        xti: "x^{(i)}",
-        yti: "y^{(i)}",
-        bfy: "{\\bf y}",
-        bfx: "{\\bf x}",
-        bfg: "{\\bf g}",
-        bfbeta: "{\\bf \\beta}",
-        tp: "\\tilde p",
-        pt: "p_\\theta",
-        Exp: "{\\mathbb{E}}",
-        Ind: "{\\mathbb{I}}",
-        KL: "{\\mathbb{KL}}",
-        Dc: "{\\mathcal{D}}",
-        Tc: "{\\mathcal{T}}",
-        Xc: "{\\mathcal{X}}",
-        note: ["\\textcolor{blue}{[NOTE: #1]}",1]
-      }
-    }
-  });
-</script>
 
 
 <div class="mathblock"><script type="math/tex; mode=display">
